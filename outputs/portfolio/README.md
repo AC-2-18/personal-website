@@ -25,7 +25,7 @@ React + Vite 个人网站。2026-10-20 按用户纠正恢复到静态改版之�
 - src/home.css、src/firefly-adaptation.css、src/refined-motion.css：当前页面样式。
 - src/HeroTypography.jsx、src/HeroActions.jsx、src/HomeBackground.jsx：标题、按钮、背景。
 - src/CenterPages.jsx、src/center-pages.css：项目和搜索。
-- src/ProfilePages.jsx、src/profile-pages.css：公开及密码资料。
+- src/ProfilePages.jsx、src/profile-pages.css：公开介绍与联系方式。
 - src/useCenterRoute.js：哈希路由；src/content.js：真实项目内容。
 - public/assets：用户人物图与项目示意图；public/licenses 和 THIRD_PARTY.md：许可与来源记录。
 
@@ -33,7 +33,7 @@ src/portfolio.css 是被撤回的静态版样式，当前未导入。被撤回�
 
 ## 内容与资料
 
-设计师定位不变，技术项目作为跨领域作品。经历和指标沿用用户简历；概念作品与示意图有说明。私人资料继续使用现有 PBKDF2 + AES-GCM 加密与掩码输入，只发布 dist，不发布 work 或私人原文。六位密码是轻量访问限制，不等同于服务端认证。
+设计师定位不变，技术项目作为跨领域作品。经历和指标沿用用户简历；概念作品与示意图有说明。静态站点仅发布公开资料。
 
 ## 恢复验证
 

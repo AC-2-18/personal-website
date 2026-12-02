@@ -25,6 +25,6 @@ npm run preview
 - `.github/workflows/pages.yml`：手动触发的 GitHub Pages 工作流，本次上传不自动部署。
 - `outputs/portfolio/DEPLOYMENT.md`：GitHub Pages 免费上线步骤、base 路径规则与本地验证方式。
 
-原始素材、简历、过程记录、备份、本地依赖和构建缓存不纳入仓库。`public/profile.sealed.json` 为既有的加密资料文件，仓库不包含其明文或访问密码。
+原始素材、简历、过程记录、备份、本地依赖和构建缓存不纳入仓库。私人资料不随站点发布。
 
 人物经历及工程项目依据本人提供的资料；概念作品、工程示意图与真实项目有明确区分。第三方许可见 `outputs/portfolio/public/licenses/`。

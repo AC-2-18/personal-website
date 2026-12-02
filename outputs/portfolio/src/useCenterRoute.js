@@ -5,8 +5,7 @@ function readRoute() {
   const decode = value => { try { return decodeURIComponent(value); } catch { return value; } };
   if (hash.startsWith('#project/')) return { kind: 'project', id: decode(hash.slice(9)), hash };
   if (hash.startsWith('#search/')) return { kind: 'search', query: decode(hash.slice(8)), hash };
-  if (hash === '#about') return { kind: 'about', hash };
-  if (hash === '#private') return { kind: 'private', hash };
+  if (hash === '#about' || hash === '#private') return { kind: 'about', hash };
   if (hash === '#contact') return { kind: 'contact', hash };
   return { kind: 'home', hash, anchor: ['#approach'].includes(hash) ? hash.slice(1) : null };
 }

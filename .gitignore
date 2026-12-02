@@ -12,3 +12,4 @@
 *.key
 .DS_Store
 Thumbs.db
+/outputs/portfolio/public/profile.sealed.json

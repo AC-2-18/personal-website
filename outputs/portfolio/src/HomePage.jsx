@@ -7,7 +7,7 @@ import NavDropdown from './NavDropdown';
 import TargetCursor from './TargetCursor';
 import HeroActions from './HeroActions';
 import HeroTypography from './HeroTypography';
-import { AboutPage, ContactPage, PrivateProfilePage } from './ProfilePages';
+import { AboutPage, ContactPage } from './ProfilePages';
 import useCenterRoute from './useCenterRoute';
 import { ProjectPage, SearchPage, projectHref, searchHref } from './CenterPages';
 import { appearanceKey, readAppearance } from './siteConfig';
@@ -70,7 +70,7 @@ export default function HomePage() {
     setMenuOpen(false);
     if (route.kind === 'search') setQuery(route.query);
     const project = route.kind === 'project' ? projects.find(item => item.id === route.id) : null;
-    document.title = `${project ? project.title : route.kind === 'search' ? '搜索结果' : route.kind === 'about' ? '关于我' : route.kind === 'private' ? '详细资料' : route.kind === 'contact' ? '联系我' : '超·AC~'} — 桂紫超的个人空间`;
+    document.title = `${project ? project.title : route.kind === 'search' ? '搜索结果' : route.kind === 'about' ? '关于我' : route.kind === 'contact' ? '联系我' : '超·AC~'} — 桂紫超的个人空间`;
   }, [route]);
   const [appearance] = useState(readAppearance);
   const theme = 'dark';
@@ -96,7 +96,11 @@ export default function HomePage() {
   return <>
     <div id="hero" className="portfolio-shell center-pages-shell">
       <HomeBackground running interactive />
-      <a href="#main" className="skip-link">跳转到主要内容</a>
+      <a href="#main" className="skip-link" onClick={event => {
+        event.preventDefault();
+        layoutRef.current?.focus({ preventScroll: true });
+        layoutRef.current?.scrollIntoView({ block: 'start' });
+      }}>跳转到主要内容</a>
       <header ref={headerRef} className="site-header plain-header">
         <a href="#hero" className="brand particle-brand" onClick={navClose} aria-label="超·AC~，返回首页">
           {<ParticleText text="超·AC~"
@@ -108,7 +112,7 @@ export default function HomePage() {
         <nav className={`site-nav ${menuOpen ? 'is-open' : ''}`} id="main-nav" aria-label="主要导航">
           <a href="#home" onClick={navClose} aria-current={route.kind === 'home' ? 'page' : undefined}><Icon name="home" />主页</a>
           <NavDropdown label="作品" icon={<Icon name="grid" />}>{projects.map(item => <a key={item.id} href={projectHref(item.id)} aria-current={route.kind === 'project' && route.id === item.id ? 'page' : undefined} onClick={navClose}>{item.title}<span>{item.number}</span></a>)}</NavDropdown>
-          <NavDropdown label="我的" icon={<Icon name="user" />}><a href="#about" onClick={navClose}>关于我 <Icon name="user" /></a><a href="#private" onClick={navClose}>详细资料 <Icon name="user" /></a><a href="#approach" onClick={navClose}>实践能力 <Icon name="arrow" /></a></NavDropdown>
+          <NavDropdown label="我的" icon={<Icon name="user" />}><a href="#about" onClick={navClose}>关于我 <Icon name="user" /></a><a href="#approach" onClick={navClose}>实践能力 <Icon name="arrow" /></a></NavDropdown>
           <a href="#contact" onClick={navClose}><Icon name="mail" />联系</a>
         </nav>
         <form className="nav-search" role="search" onSubmit={e => { e.preventDefault(); window.location.hash = searchHref(query.trim()); navClose(); }}><Icon name="search" /><input aria-label="搜索作品" placeholder="搜索作品…" value={query} onChange={e => setQuery(e.target.value)} /><button type="submit" className="search-submit" aria-label="查看搜索结果">↵</button></form>
@@ -129,8 +133,8 @@ export default function HomePage() {
           <section className="panel side-card"><CardTitle>主题标签</CardTitle><div className="tag-cloud">{tags.map(value => <a key={value} href={searchHref(value)}>{value}</a>)}</div></section>
           <div className="sidebar-caption"><Icon name="wave" /><span>像海一样，保持开放。</span></div></div>
         </aside>
-        <div className="content-column" id="center-pane" tabIndex={-1} aria-label={route.kind === 'project' ? '项目页面' : route.kind === 'search' ? '搜索结果页面' : route.kind === 'about' ? '关于我页面' : route.kind === 'private' ? '详细资料页面' : route.kind === 'contact' ? '联系页面' : '个人主页'}>
-          {route.kind === 'project' ? <ProjectPage id={route.id} /> : route.kind === 'search' ? <SearchPage query={route.query} /> : route.kind === 'about' ? <AboutPage /> : route.kind === 'private' ? <PrivateProfilePage /> : route.kind === 'contact' ? <ContactPage /> : <>
+        <div className="content-column" id="center-pane" tabIndex={-1} aria-label={route.kind === 'project' ? '项目页面' : route.kind === 'search' ? '搜索结果页面' : route.kind === 'about' ? '关于我页面' : route.kind === 'contact' ? '联系页面' : '个人主页'}>
+          {route.kind === 'project' ? <ProjectPage id={route.id} /> : route.kind === 'search' ? <SearchPage query={route.query} /> : route.kind === 'about' ? <AboutPage /> : route.kind === 'contact' ? <ContactPage /> : <>
           <SpotlightCard className="panel main-card editorial-spotlight" enabled spotlightColor="#9fdbe4" intensity={0.09} borderGlow={0.28} spotlightSize={260} proximity={24} smoothing={0.24} flare={false} aria-labelledby="home-about-title"><p className="eyebrow">A LITTLE ABOUT ME</p><h2 id="home-about-title">不止一种视角，<br />也不止一种可能。</h2><p className="about-intro">{profile.intro}</p><a className="soft-link" href="#about">关于我 <Icon name="arrow" /></a></SpotlightCard>
           <SpotlightCard id="approach" enabled spotlightColor="#9fdbe4" intensity={0.08} borderGlow={0.24} spotlightSize={240} proximity={24} smoothing={0.24} flare={false} className="panel main-card editorial-spotlight" aria-labelledby="approach-title"><div className="main-card-heading"><div><p className="eyebrow">HOW I CREATE</p><h2 id="approach-title" tabIndex={-1}>好想法，也能落地。</h2></div><Icon name="wave" /></div><div className="strength-grid">{strengths.map(item => <article key={item.title}><span className="strength-icon" aria-hidden="true">{item.icon}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></SpotlightCard>
           <ContactPage />
@@ -144,7 +148,7 @@ export default function HomePage() {
         </aside>
       </main>
       <footer className="site-footer"><a href="#hero"><Icon name="wave" /><span>GUI ZICHAO</span></a><p>设计与技术之间，保持探索。</p><span>© {new Date().getFullYear()} 桂紫超</span></footer>
-      <div className="floating-tools"><a className="icon-button" href="#hero" aria-label="回到顶部"><Icon name="up" /></a></div>
+      <div className="floating-tools"><button type="button" className="icon-button" onClick={() => window.scrollTo({ top: 0 })} aria-label="回到顶部"><Icon name="up" /></button></div>
     </div>
   </>;
 }
